@@ -70,6 +70,20 @@
       font-size: 14px;
     }
 
+  .admin-link {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #243b55;
+      text-decoration: none;
+      font-weight: bold;
+  }
+
+  .admin-link:hover {
+      color: #007BFF;
+      text-decoration: underline;
+  }
+
     footer {
       margin-top: 15px;
       font-size: 12px;
@@ -89,6 +103,11 @@
       <input type="password" name="password" placeholder="Enter Password" required>
       <button type="submit">Login</button>
     </form>
+
+    <a href="{{ url_for('admin_login') }}" class="admin-link">
+        Login as Admin →
+    </a>
+
     <footer>© Graphic Era Hill University</footer>
   </div>
 

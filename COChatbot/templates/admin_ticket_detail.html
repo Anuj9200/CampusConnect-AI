@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Details</title>
+</head>
+<body>
+
+    <h2>Ticket Details</h2>
+
+    <p><strong>Ticket ID:</strong> {{ ticket.ticket_id }}</p>
+    <p><strong>Student:</strong> {{ student.full_name }}</p>
+    <p><strong>Enrollment:</strong>
+        {{ profile.enrollment_number if profile else "Not available" }}
+    </p>
+    <p><strong>Title:</strong> {{ ticket.title }}</p>
+    <p><strong>Description:</strong> {{ ticket.description }}</p>
+    <p><strong>Status:</strong> {{ ticket.status }}</p>
+    <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+
+    <hr>
+
+    <h3>Original Conversation</h3>
+
+    {% for message in messages %}
+        <p>
+            <strong>{{ message.sender_type|capitalize }}:</strong>
+            {{ message.message_text }}
+        </p>
+    {% else %}
+        <p>No conversation messages found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>Previous Responses</h3>
+
+    {% for response in responses %}
+        <p>
+            <strong>Sender ID {{ response.sender_id }}:</strong>
+            {{ response.message }}
+        </p>
+    {% else %}
+        <p>No responses yet.</p>
+    {% endfor %}
+
+    <hr>
+
+    {% if ticket.status != "resolved" %}
+
+        <h3>Reply to Student</h3>
+
+        <form method="POST"
+            action="{{ url_for('admin_ticket_reply', ticket_id=ticket.ticket_id) }}">
+
+            <textarea
+                name="message"
+                rows="5"
+                cols="60"
+                placeholder="Write your response to the student..."
+                required></textarea>
+
+            <br><br>
+
+            <button type="submit">Send Response</button>
+        </form>
+
+        <hr>
+
+        <h3>Resolve Ticket</h3>
+
+        <form method="POST"
+            action="{{ url_for('admin_resolve_ticket', ticket_id=ticket.ticket_id) }}"
+            onsubmit="return confirm('Are you sure you want to resolve this ticket?');">
+
+            <button type="submit">Mark as Resolved</button>
+
+        </form>
+
+    {% else %}
+
+        <h3>Ticket Resolved</h3>
+        <p>This ticket has already been resolved.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

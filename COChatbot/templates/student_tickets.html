@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Support Tickets | CampusConnect AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            color: #243b55;
+        }
+
+        .ticket-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .ticket-card h3 {
+            color: #243b55;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .open { color: #e67e22; }
+        .in_progress { color: #2980b9; }
+        .resolved { color: #27ae60; }
+
+        button, .back-btn {
+            padding: 10px 18px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #ticketList {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Support Tickets</h1>
+    <p>Track your queries and support requests.</p>
+
+    <button onclick="loadTickets()">Refresh Tickets</button>
+
+    <div id="ticketList">
+        Loading tickets...
+    </div>
+
+    <a class="back-btn"
+       href="{{ url_for('student_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+    <script>
+        async function loadTickets() {
+            const ticketList = document.getElementById("ticketList");
+            ticketList.textContent = "Loading tickets...";
+
+            try {
+                const response = await fetch("/student/my-tickets");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load tickets.");
+                }
+
+                const data = await response.json();
+                ticketList.replaceChildren();
+
+                if (data.tickets.length === 0) {
+                    ticketList.textContent = "You have no support tickets yet.";
+                    return;
+                }
+
+                data.tickets.forEach(ticket => {
+                    const card = document.createElement("div");
+                    card.className = "ticket-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = `Ticket #${ticket.ticket_id}: ${ticket.title}`;
+
+                    const description = document.createElement("p");
+                    description.textContent = ticket.description;
+
+                    const priority = document.createElement("p");
+                    priority.textContent = `Priority: ${ticket.priority}`;
+
+                    const status = document.createElement("p");
+                    status.className = "status " + ticket.status;
+                    status.textContent = `Status: ${ticket.status.replace("_", " ")}`;
+
+                    const date = document.createElement("p");
+                    date.textContent = `Created: ${ticket.created_at}`;
+
+                    const viewButton = document.createElement("a");
+
+                    viewButton.href = `/student/ticket/${ticket.ticket_id}`;
+                    viewButton.textContent = "View Conversation";
+
+                    viewButton.style.display = "inline-block";
+                    viewButton.style.marginTop = "10px";
+                    viewButton.style.padding = "10px 15px";
+                    viewButton.style.background = "#243b55";
+                    viewButton.style.color = "white";
+                    viewButton.style.textDecoration = "none";
+                    viewButton.style.borderRadius = "6px";
+
+                    card.append(title, description, priority, status, date, viewButton);
+                    ticketList.appendChild(card);
+            });
+
+            } catch (error) {
+                ticketList.textContent = error.message;
+            }
+        }
+
+        loadTickets();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Conversation | CampusConnect AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .ticket-card, .conversation {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h2, h3 {
+            color: #243b55;
+        }
+
+        .message {
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .student {
+            background: #e8f1ff;
+        }
+
+        .admin {
+            background: #e8f7ed;
+        }
+
+        .date {
+            color: #666;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #243b55;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Ticket Conversation</h2>
+
+    <div class="ticket-card">
+        <h3>Ticket #{{ ticket.ticket_id }}: {{ ticket.title }}</h3>
+
+        <p><strong>Description:</strong> {{ ticket.description }}</p>
+
+        <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+
+        <p><strong>Status:</strong> {{ ticket.status|replace('_', ' ')|title }}</p>
+    </div>
+
+    <div class="conversation">
+
+        <h3>Conversation History</h3>
+
+        <div class="message student">
+            <strong>You (Student)</strong>
+            <p>{{ ticket.description }}</p>
+            <div class="date">
+                Original ticket
+            </div>
+        </div>
+
+        {% for response in responses %}
+        <div class="message admin">
+            <strong>Admin</strong>
+            <p>{{ response.message }}</p>
+
+            <div class="date">
+                {{ response.created_at.strftime("%d-%m-%Y %I:%M %p") }}
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not responses %}
+            <p>No admin replies yet.</p>
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('student_tickets') }}" class="back-btn">
+        Back to My Tickets
+    </a>
+
+</div>
+
+</body>
+</html>
+

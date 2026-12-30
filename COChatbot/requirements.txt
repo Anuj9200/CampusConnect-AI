@@ -1,4 +1,28 @@
 
-flask
-gunicorn
-werkzeug
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.1.9
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+gunicorn==27.0.1
+Werkzeug==3.1.9
+
+
+
+# # check flask is installed or not
+# python -m pip show flask
+
+# # Install dependencies:
+# python -m pip install -r requirements.txt
+
+# #  Create a virtual environment
+# python -m venv venv
+
+# # Allow scripts in this PowerShell session
+# Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+# # Activate venv  
+# .\venv\Scripts\Activate.ps1
+
+# # Run :: 
+# python app.py
